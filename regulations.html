@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulations & Security | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html">MERISE</a></li>
+                            <li><a href="mcd.html">MCD</a></li>
+                            <li><a href="mld.html">MLD</a></li>
+                            <li><a href="sql.html">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="regulations.html" class="active">Regulations</a></li>
+                    <li><a href="exemple.html">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>Security & Compliance</h1>
+                <p>Protecting data integrity, ensuring privacy, and adhering to legal standards in a connected world.
+                </p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">Learning Objectives</h3>
+                    <ul class="mb-0">
+                        <li>Explain the <strong>ACID</strong> properties for transaction integrity.</li>
+                        <li>Understand the <strong>CIA</strong> Triad: Confidentiality, Integrity, Availability.</li>
+                        <li>Recognize the ethical and legal responsibilities (GDPR) of database professionals.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <section class="mb-section">
+                <h2>1. Data Integrity (ACID)</h2>
+                <p class="mb-small mt-10">Reliable transactions rely on four key pillars:</p>
+                <div class="card-grid">
+                    <div class="card" style="border-top: 4px solid var(--primary-blue);">
+                        <h4 class="text-primary-blue">Atomicity</h4>
+                        <p class="text-sm text-muted">All or nothing. If one part fails, the entire transaction rolls
+                            back.</p>
+                    </div>
+                    <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+                        <h4 class="text-accent-cyan">Consistency</h4>
+                        <p class="text-sm text-muted">Data must strictly follow all defined rules and constraints.</p>
+                    </div>
+                    <div class="card" style="border-top: 4px solid var(--secondary-violet);">
+                        <h4 class="text-secondary-violet">Isolation</h4>
+                        <p class="text-sm text-muted">Concurrent transactions do not interfere with each other.</p>
+                    </div>
+                    <div class="card" style="border-top: 4px solid #10b981;">
+                        <h4 style="color: #10b981;">Durability</h4>
+                        <p class="text-sm text-muted">Committed data is saved permanently, even after a crash.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>2. The CIA Triad of Security</h2>
+                <div class="card-grid mt-10">
+                    <div class="card bg-red-light">
+                        <h4 class="text-primary-red">Confidentiality</h4>
+                        <p class="text-sm">Encryption & Access Control. Only authorized eyes see the data.</p>
+                    </div>
+                    <div class="card bg-blue-light">
+                        <h4 class="text-primary-blue">Integrity</h4>
+                        <p class="text-sm">Validation & Logs. Data is accurate and trustworthy.</p>
+                    </div>
+                    <div class="card bg-green-light">
+                        <h4 class="text-primary-green">Availability</h4>
+                        <p class="text-sm">Backups & Redundancy. Data is accessible when needed.</p>
+                    </div>
+                </div>
+
+                <div class="code-block mt-10">
+                    <div class="text-sm text-muted mb-small">// SQL Security: Granting specific privileges (Principle of
+                        Least Privilege)</div>
+                    <pre><code class="language-sql">
+-- Good Practice: Specific User, Specific Table, Specific Action
+GRANT SELECT, INSERT ON Library.Book TO 'LibrarianUser';
+
+-- Bad Practice: Giving full root access
+-- GRANT ALL PRIVILEGES ON *.* TO 'Intern';
+                    </code></pre>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>3. Ethics & GDPR Compliance</h2>
+                <div class="card mb-block mt-10"
+                    style="border-left: 6px solid #ef4444; background: linear-gradient(to right, #fef2f2, white);">
+                    <h4 class="text-primary-red">⚠️ Legal Responsibility</h4>
+                    <p>As a database architect, you are the custodian of user privacy.</p>
+                    <ul class="mb-0 mt-content">
+                        <li><strong>Right to be Forgotten:</strong> You must be able to permanently delete a user's
+                            history upon request.</li>
+                        <li><strong>Data Minimization:</strong> Do not store insensitive data (e.g., Religion, Political
+                            views) unless strictly necessary.</li>
+                        <li><strong>Breach Notification:</strong> You have 72 hours to report a data leak to
+                            authorities.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <div class="card" style="background: #f8fafc; border-left: 4px solid var(--text-muted); margin-top: 3rem;">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Security is designed <strong>schema-first</strong>, not added later.</li>
+                    <li><strong>ACID</strong> protects data from machine errors; <strong>CIA</strong> protects data from
+                        human threats.</li>
+                    <li>Compliance (GDPR) is a legal requirement with severe financial penalties.</li>
+                </ul>
+            </div>
+
+            <!-- Final Course Completion -->
+            <div class="mt-block" style="text-align: center; padding: 3rem 0;">
+                <p class="text-lg text-muted">You have reached the end of the course.</p>
+                <a href="index.html" class="button">Return to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

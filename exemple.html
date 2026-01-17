@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Example | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html">MERISE</a></li>
+                            <li><a href="mcd.html">MCD</a></li>
+                            <li><a href="mld.html">MLD</a></li>
+                            <li><a href="sql.html">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="regulations.html">Regulations</a></li>
+                    <li><a href="exemple.html" class="active">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>Full Case Study</h1>
+                <p>From a conversation with a client to a fully functional SQL Database. The complete lifecycle.</p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">The Objectives</h3>
+                    <ul class="mb-0">
+                        <li><strong>Analyze</strong> business needs (Client Interview).</li>
+                        <li><strong>Model</strong> the solution conceptually (MCD) and logically (MLD).</li>
+                        <li><strong>Implement</strong> the physical database (SQL & DDL).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <!-- Timeline Visual -->
+            <section class="mb-section">
+                <div class="card" style="padding: 1.5rem; background: linear-gradient(to right, #ffffff, #f8fafc);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+                        <div style="flex: 1;">
+                            <span style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;">🗣️</span>
+                            <strong>1. Needs</strong>
+                        </div>
+                        <div style="flex: 0 0 20px; color: var(--light-gray);">➜</div>
+                        <div style="flex: 1;">
+                            <span style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;">📐</span>
+                            <strong>2. MCD</strong>
+                        </div>
+                        <div style="flex: 0 0 20px; color: var(--light-gray);">➜</div>
+                        <div style="flex: 1;">
+                            <span style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;">📊</span>
+                            <strong>3. MLD</strong>
+                        </div>
+                        <div style="flex: 0 0 20px; color: var(--light-gray);">➜</div>
+                        <div style="flex: 1;">
+                            <span style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;">💾</span>
+                            <strong>4. SQL</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 1: Analysis (Creative: Chat Interface) -->
+            <section class="mb-section">
+                <div class="flex-layout" style="align-items: flex-start;">
+                    <div class="flex-item" style="flex: 1;">
+                        <span class="badge-coming-soon"
+                            style="background: var(--blue-50); color: var(--primary-blue); border-color: var(--blue-100); margin-bottom: 1rem; display: block; width: fit-content;">Phase
+                            1</span>
+                        <h2>requirement Analysis</h2>
+                        <p><strong>Context:</strong> You are meeting with <em>Sarah</em>, the Head Librarian.</p>
+                        <p class="text-muted">She describes the problem in natural language. Your job is to extract the
+                            <strong>Data Points</strong>.
+                        </p>
+                        <div class="mt-content">
+                            <h4 class="text-sm text-uppercase text-muted mb-small">Key Extraction</h4>
+                            <ul class="mb-0">
+                                <li style="margin-bottom: 0.5rem;">✅ <strong>Actor:</strong> Member</li>
+                                <li style="margin-bottom: 0.5rem;">✅ <strong>Object:</strong> Book</li>
+                                <li>✅ <strong>Action:</strong> Borrow (Date Loop)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex-item" style="flex: 1; align-self: stretch;">
+                        <!-- Creative Chat UI -->
+                        <div class="card h-100"
+                            style="background: #f8fafc; border: none; display: flex; flex-direction: column; justify-content: center;">
+                            <div
+                                style="background: white; padding: 1rem; border-radius: 12px 12px 12px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 1rem; position: relative;">
+                                <small style="display: block; color: var(--text-muted); margin-bottom: 0.25rem;">Sarah
+                                    (Client)</small>
+                                "We are drowning in paper! We need a system where we can register our <strong>3,000
+                                    members</strong> and track which <strong>books</strong> they take. Oh, and we
+                                strictly enforce a <strong>15-day return policy</strong>."
+                            </div>
+                            <div
+                                style="background: var(--primary-blue); color: white; padding: 1rem; border-radius: 12px 12px 0 12px; box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2); align-self: flex-end; max-width: 90%;">
+                                <small style="display: block; color: rgba(255,255,255,0.8); margin-bottom: 0.25rem;">You
+                                    (Architect)</small>
+                                "Understood. So one Member can borrow multiple Books, but a specific physical Book is
+                                borrowed by one person at a time?"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: MCD (Creative: CSS Diagram) -->
+            <section class="mb-section">
+                <div class="flex-layout reverse-wrap" style="align-items: center;">
+                    <div class="flex-item" style="flex: 1;">
+                        <!-- CSS Node Diagram -->
+                        <div class="card bg-orange-light"
+                            style="position: relative; overflow: hidden; padding: 2rem 1rem;">
+                            <div
+                                style="display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 10;">
+                                <!-- Entity 1 -->
+                                <div
+                                    style="background: white; border: 2px solid var(--primary-orange); border-radius: 8px; padding: 0.75rem; text-align: center; width: 30%; box-shadow: 0 4px 6px rgba(234, 88, 12, 0.1);">
+                                    <strong
+                                        style="color: var(--primary-orange); display: block; font-size: 0.9rem;">MEMBER</strong>
+                                    <span style="font-size: 0.75rem; color: #9ca3af;">0,n</span>
+                                </div>
+
+                                <!-- Association -->
+                                <div style="width: 30%; text-align: center; position: relative;">
+                                    <div
+                                        style="width: 100%; height: 2px; background: var(--primary-orange); position: absolute; top: 50%; left: 0; z-index: -1;">
+                                    </div>
+                                    <div
+                                        style="background: var(--primary-orange); color: white; border-radius: 50px; padding: 0.5rem 1rem; display: inline-block; font-size: 0.8rem; font-weight: bold;">
+                                        BORROW
+                                    </div>
+                                    <div
+                                        style="font-size: 0.7rem; color: var(--primary-orange); margin-top: 0.5rem; background: rgba(255,255,255,0.8); display: inline-block;">
+                                        Date, Due_Date
+                                    </div>
+                                </div>
+
+                                <!-- Entity 2 -->
+                                <div
+                                    style="background: white; border: 2px solid var(--primary-orange); border-radius: 8px; padding: 0.75rem; text-align: center; width: 30%; box-shadow: 0 4px 6px rgba(234, 88, 12, 0.1);">
+                                    <strong
+                                        style="color: var(--primary-orange); display: block; font-size: 0.9rem;">BOOK</strong>
+                                    <span style="font-size: 0.75rem; color: #9ca3af;">0,1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-item" style="flex: 1;">
+                        <span class="badge-coming-soon"
+                            style="background: var(--orange-50); color: var(--primary-orange); border-color: var(--orange-100); margin-bottom: 1rem; display: block; width: fit-content;">Phase
+                            2</span>
+                        <h2>Conceptual Design (MCD)</h2>
+                        <p>We visualize the <strong>Properties</strong> and <strong>Cardinalities</strong>.</p>
+                        <ul class="mt-content text-muted">
+                            <li><strong>0,n (Member):</strong> A member can borrow zero or many books.</li>
+                            <li><strong>0,1 (Book):</strong> A specific book is either on the shelf (0) or with one
+                                person (1).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: MLD -->
+            <section class="mb-section">
+                <div class="flex-layout" style="align-items: flex-start;">
+                    <div class="flex-item" style="flex: 1;">
+                        <span class="badge-coming-soon"
+                            style="background: var(--purple-50); color: var(--secondary-violet); border-color: var(--purple-100); margin-bottom: 1rem; display: block; width: fit-content;">Phase
+                            3</span>
+                        <h2>Logical Design (MLD)</h2>
+                        <p>We flatten the diagram into <strong>Relational Schemas</strong>.</p>
+                        <p class="text-sm mt-content text-muted">Since "Borrow" has data (dates), it becomes its own
+                            table/relation, linking the two main entities.</p>
+                    </div>
+                    <div class="flex-item"
+                        style="flex: 1; display: flex; justify-content: center; align-items: center;">
+                        <div class="card"
+                            style="border-left: 4px solid var(--secondary-violet); max-width: 500px; width: 100%;">
+                            <div style="font-family: monospace; font-size: 0.9rem; overflow-x: auto;">
+                                <div style="margin-bottom: 0.5rem; word-break: break-word;">
+                                    <span style="color: var(--secondary-violet); font-weight: bold;">MEMBER</span>
+                                    (<u>id</u>, name, email)
+                                </div>
+                                <div style="margin-bottom: 0.5rem; word-break: break-word;">
+                                    <span style="color: var(--secondary-violet); font-weight: bold;">BOOK</span>
+                                    (<u>id</u>, title, isbn)
+                                </div>
+                                <div style="word-break: break-word;">
+                                    <span style="color: var(--text-main); font-weight: bold;">LOAN</span> (<u
+                                        style="text-decoration-style: dotted;">member_id#</u>, <u
+                                        style="text-decoration-style: dotted;">book_id#</u>, loan_date, return_date)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: SQL & Final Output -->
+            <section class="mb-section">
+                <span class="badge-coming-soon"
+                    style="background: var(--blue-50); color: #0f172a; border-color: var(--blue-100); margin-bottom: 1rem; display: block; width: fit-content;">Phase
+                    4</span>
+                <h2>Physical Implementation (SQL)</h2>
+                <div class="flex-layout mt-10" style="align-items: stretch;">
+                    <div class="flex-item" style="flex: 1;">
+                        <div class="code-block" style="height: 100%; margin: 0;">
+                            <pre><code class="language-sql">
+CREATE TABLE Loan (
+    member_id INT,
+    book_id INT,
+    loan_date DATE,
+    return_date DATE,
+    FOREIGN KEY (member_id) REFERENCES Member(id),
+    FOREIGN KEY (book_id) REFERENCES Book(id)
+);
+                    </code></pre>
+                        </div>
+                    </div>
+                    <div class="flex-item" style="flex: 1;">
+                        <div class="card bg-white"
+                            style="border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm); height: 100%; margin: 0;">
+                            <h4 class="text-xs text-uppercase text-muted mb-small">Final Database State</h4>
+                            <div style="overflow-x: auto;">
+                                <table
+                                    style="width: 100%; font-size: 0.85rem; border-collapse: collapse; min-width: 300px;">
+                                    <thead>
+                                        <tr style="border-bottom: 1px solid #e2e8f0; text-align: left;">
+                                            <th style="padding: 0.5rem; color: var(--primary-blue);">Member</th>
+                                            <th style="padding: 0.5rem; color: var(--primary-blue);">Book</th>
+                                            <th style="padding: 0.5rem; color: var(--primary-blue);">Due</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                                            <td style="padding: 0.5rem;">Sami Adam</td>
+                                            <td style="padding: 0.5rem;">SQL Guide</td>
+                                            <td style="padding: 0.5rem; color: #dc2626;">Jan 15</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                                            <td style="padding: 0.5rem;">John Doe</td>
+                                            <td style="padding: 0.5rem;">Merise</td>
+                                            <td style="padding: 0.5rem; color: #16a34a;">Feb 01</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 0.5rem;">Sarah L.</td>
+                                            <td style="padding: 0.5rem;">Data Viz</td>
+                                            <td style="padding: 0.5rem; color: #16a34a;">Feb 03</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div
+                                style="margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted); text-align: center;">
+                                🟢 Live Query Result
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final Conclusion -->
+            <div class="card bg-green mt-block"
+                style="border-left: 6px solid #10b981; background: linear-gradient(145deg, #f0fdf4, white);">
+                <h3>🎉 Project Success</h3>
+                <p>By following this rigorous path, we ensured our database is scalable, normalized (no redundancy), and
+                    technically sound.</p>
+                <div class="mt-content">
+                    <a href="index.html" class="button">Back to Course Home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

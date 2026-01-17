@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard & Visualization | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-mockup {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-blue);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin: 0.5rem 0;
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: linear-gradient(to bottom, #eff6ff, white);
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 1rem;
+            border-radius: 8px;
+        }
+
+        .bar {
+            width: 30px;
+            background: var(--secondary-blue);
+            opacity: 0.8;
+            border-radius: 4px 4px 0 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html">MERISE</a></li>
+                            <li><a href="mcd.html">MCD</a></li>
+                            <li><a href="mld.html">MLD</a></li>
+                            <li><a href="sql.html">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="regulations.html">Regulations</a></li>
+                    <li><a href="exemple.html">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>Data Visualization</h1>
+                <p>Turning raw rows into actionable intelligence. The bridge between SQL and Business Decisions.</p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">Learning Objectives</h3>
+                    <ul class="mb-0">
+                        <li>Understand the role of data aggregators in decision-making.</li>
+                        <li>Connect raw SQL data (rows) to visual information (charts).</li>
+                        <li>Identify key metrics (KPIs) for business monitoring.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <section class="mb-section">
+                <h2>Why Dashboards Matter</h2>
+                <div class="flex-layout" style="align-items: center;">
+                    <div class="flex-item">
+                        <p class="text-lg">A database stores transactions (<em>what happened</em>). A dashboard reveals
+                            trends (<em>why it matters</em>).</p>
+                        <ul class="mt-content text-muted">
+                            <li><strong>Monitor:</strong> Real-time health check of the system.</li>
+                            <li><strong>Identify:</strong> Spot outliers and opportunities instantly.</li>
+                            <li><strong>Decide:</strong> Data-driven strategy over intuition.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>The SQL Engine Behind Visualization</h2>
+                <div class="card-grid mt-10">
+                    <div class="card bg-gray-50">
+                        <h4 class="text-primary-blue">COUNT()</h4>
+                        <p class="text-sm">Volume metrics (e.g., Total Users).</p>
+                    </div>
+                    <div class="card bg-gray-50">
+                        <h4 class="text-secondary-violet">SUM()</h4>
+                        <p class="text-sm">Financial totals (e.g., Revenue).</p>
+                    </div>
+                    <div class="card bg-gray-50">
+                        <h4 class="text-accent-cyan">GROUP BY</h4>
+                        <p class="text-sm">Segmentation (e.g., Sales per Month).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>Live Example: Library Admin Panel</h2>
+                <p class="mb-small">What a librarian sees vs. what the SQL engine executes.</p>
+
+                <div
+                    style="background: linear-gradient(145deg, #f8fafc, #edf2f7); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid #e2e8f0; box-shadow: var(--shadow-md);">
+                    <h4 class="text-muted text-uppercase text-xs tracking-wider mb-content">Real-Time Overview</h4>
+
+                    <!-- KPI GRID -->
+                    <div class="dashboard-mockup mb-block">
+                        <div class="kpi-card">
+                            <p class="text-muted text-sm mb-0">Total Books</p>
+                            <div class="kpi-number">1,240</div>
+                            <div class="bg-blue-light p-1 border-radius-sm mt-2"
+                                style="border-left: 4px solid var(--primary-blue);">
+                                <code class="text-xs text-primary-blue">SELECT COUNT(*) FROM Book</code>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <p class="text-muted text-sm mb-0">Active Loans</p>
+                            <div class="kpi-number text-primary-blue">45</div>
+                            <div class="bg-blue-light p-1 border-radius-sm mt-2"
+                                style="border-left: 4px solid var(--primary-blue);">
+                                <code class="text-xs text-primary-blue">WHERE return_date IS NULL</code>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <p class="text-muted text-sm mb-0">Total Members</p>
+                            <div class="kpi-number text-primary-blue">382</div>
+                            <div class="bg-blue-light p-1 border-radius-sm mt-2"
+                                style="border-left: 4px solid var(--primary-blue);">
+                                <code class="text-xs text-primary-blue">SELECT COUNT(*) FROM Member</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CHART SECTION -->
+                    <div class="card border-0 shadow-none bg-white p-4">
+                        <div class="flex-layout"
+                            style="justify-content: space-between; align-items: flex-end; margin-bottom: 1rem;">
+                            <h4>Monthly Activity (2025)</h4>
+                            <span class="badge-coming-soon">Live Data</span>
+                        </div>
+
+                        <div class="chart-container"
+                            style="height: 250px; display: flex; align-items: flex-end; justify-content: space-around; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                            <!-- Bar 1 -->
+                            <div style="width: 12%; text-align: center;">
+                                <div
+                                    style="height: 100px; background: var(--secondary-blue); border-radius: 4px 4px 0 0; opacity: 0.7;">
+                                </div>
+                                <span class="text-xs text-muted d-block mt-1">Jan</span>
+                            </div>
+                            <!-- Bar 2 -->
+                            <div style="width: 12%; text-align: center;">
+                                <div
+                                    style="height: 140px; background: var(--secondary-blue); border-radius: 4px 4px 0 0; opacity: 0.8;">
+                                </div>
+                                <span class="text-xs text-muted d-block mt-1">Feb</span>
+                            </div>
+                            <!-- Bar 3 -->
+                            <div style="width: 12%; text-align: center;">
+                                <div
+                                    style="height: 120px; background: var(--secondary-blue); border-radius: 4px 4px 0 0; opacity: 0.75;">
+                                </div>
+                                <span class="text-xs text-muted d-block mt-1">Mar</span>
+                            </div>
+                            <!-- Bar 4 (Peak) -->
+                            <div style="width: 12%; text-align: center;">
+                                <div
+                                    style="height: 200px; background: var(--primary-blue); border-radius: 4px 4px 0 0;">
+                                </div>
+                                <span class="text-xs text-muted d-block mt-1">Apr</span>
+                            </div>
+                            <!-- Bar 5 -->
+                            <div style="width: 12%; text-align: center;">
+                                <div
+                                    style="height: 160px; background: var(--secondary-blue); border-radius: 4px 4px 0 0; opacity: 0.85;">
+                                </div>
+                                <span class="text-xs text-muted d-block mt-1">May</span>
+                            </div>
+                            <!-- Bar 6 -->
+                            <div style="width: 12%; text-align: center;">
+                                <div
+                                    style="height: 180px; background: var(--secondary-blue); border-radius: 4px 4px 0 0; opacity: 0.9;">
+                                </div>
+                                <span class="text-xs text-muted d-block mt-1">Jun</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-content text-center">
+                            <code
+                                class="text-sm bg-gray-50 p-2 border-radius-sm text-muted">SELECT MONTH(loan_date), COUNT(*) FROM Loan GROUP BY MONTH(loan_date)</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <div class="card" style="background: #f8fafc; border-left: 4px solid var(--text-muted); margin-top: 3rem;">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Dashboards provide a high-level view of data health and business performance.</li>
+                    <li>Effective visualization relies on accurate underlying SQL queries.</li>
+                    <li>Aggregated data is used for strategic decisions rather than operational tasks.</li>
+                </ul>
+            </div>
+
+            <!-- Transition -->
+            <div class="mt-block" style="text-align: right;">
+                <p><em>Final Step: Ensure safety and compliance. <a href="regulations.html">Learn Security & Regulations
+                            &rarr;</a></em></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCD - Conceptual Data Model | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html">MERISE</a></li>
+                            <li><a href="mcd.html" class="active">MCD</a></li>
+                            <li><a href="mld.html">MLD</a></li>
+                            <li><a href="sql.html">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="regulations.html">Regulations</a></li>
+                    <li><a href="exemple.html">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>Conceptual Data Model (MCD)</h1>
+                <p>The first step in database design. Representing business rules graphically, independent of
+                    technical constraints.</p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">Learning Objectives</h3>
+                    <ul class="mb-0">
+                        <li>Identify and define Entities, Associations, and Properties.</li>
+                        <li>Understand Cardinality and how it defines relationships.</li>
+                        <li>Create a graphical representation of business rules.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <section class="mb-section">
+                <h2>Fundamental Concepts</h2>
+                <div class="card-grid mt-10">
+                    <div class="card">
+                        <h3>Entity</h3>
+                        <p class="text-muted">Object from the real world (e.g., Use, Product).</p>
+                        <div class="card bg-blue-light mt-auto">
+                            <strong>Becomes:</strong> A Table.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Property</h3>
+                        <p class="text-muted">Information attached to an entity (e.g., Name, Price).</p>
+                        <div class="card bg-blue-light mt-auto">
+                            <strong>Becomes:</strong> A Column.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Association</h3>
+                        <p class="text-muted">Semantic link between entities (e.g., User <em>Buys</em> Product).</p>
+                        <div class="card bg-blue-light mt-auto">
+                            <strong>Becomes:</strong> Foreign Key or Table.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Cardinality</h3>
+                        <p class="text-muted">Quantifies relationships (0,1 - 1,n - 0,n - 1,1).</p>
+                        <div class="card bg-blue-light mt-auto">
+                            <strong>Defines:</strong> Constraints.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Video -->
+            <section class="mb-section">
+                <div class="video-feature">
+                    <h3>Featured Lecture: Understanding MCD</h3>
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/11xhU7k4kMGvLCMR32Bnoe3dIHCyDNWU4/preview"
+                            allow="autoplay"></iframe>
+                    </div>
+                    <div class="caption">
+                        <p class="mb-0">Learn how to build Entity-Relationship diagrams step-by-step.</p>
+                        <span class="badge-coming-soon">Advanced modeling coming soon</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cardinality Reference Table -->
+            <section class="mb-section">
+                <h2>Cardinality Reference Guide</h2>
+                <div class="card mt-10">
+                    <p>Cardinalities define the numerical constraints between entities. They are expressed as (Min,
+                        Max).</p>
+                    <div class="mt-content" style="overflow-x: auto;">
+                        <table style="width:100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--bg-gray); border-bottom: 2px solid var(--accent-cyan);">
+                                    <th style="padding: 1rem; text-align: left;">Symbol</th>
+                                    <th style="padding: 1rem; text-align: left;">Min, Max</th>
+                                    <th style="padding: 1rem; text-align: left;">Meaning</th>
+                                    <th style="padding: 1rem; text-align: left;">Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--light-gray);">
+                                    <td style="padding: 1rem; font-weight: bold; color: var(--text-main);">0,1</td>
+                                    <td style="padding: 1rem;">Zero or One</td>
+                                    <td style="padding: 1rem;">Optional & Unique</td>
+                                    <td style="padding: 1rem;">A user <em>may</em> have a profile picture.</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--light-gray);">
+                                    <td style="padding: 1rem; font-weight: bold; color: var(--text-main);">1,1</td>
+                                    <td style="padding: 1rem;">One and Only One</td>
+                                    <td style="padding: 1rem;">Mandatory & Unique</td>
+                                    <td style="padding: 1rem;">A Person <em>must</em> have exactly one Passport.</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--light-gray);">
+                                    <td style="padding: 1rem; font-weight: bold; color: var(--text-main);">0,n</td>
+                                    <td style="padding: 1rem;">Zero or Many</td>
+                                    <td style="padding: 1rem;">Optional & Multiple</td>
+                                    <td style="padding: 1rem;">A Client <em>may</em> place many orders (or none).</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem; font-weight: bold; color: var(--text-main);">1,n</td>
+                                    <td style="padding: 1rem;">One or Many</td>
+                                    <td style="padding: 1rem;">Mandatory & Multiple</td>
+                                    <td style="padding: 1rem;">An Order <em>must</em> contain at least one Product.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step-by-Step Design -->
+            <section class="mb-section">
+                <h2>Step-by-Step Design</h2>
+                <div class="card-grid mt-10">
+                    <div class="card" style="border-top: 4px solid var(--primary-blue);">
+                        <h3 class="text-sm text-primary-blue mb-small">Step 1</h3>
+                        <h4>Data Dictionary</h4>
+                        <p class="text-sm text-muted">List all data properties (e.g., Name, Date, Price) and clean them
+                            (remove synonyms).</p>
+                    </div>
+                    <div class="card" style="border-top: 4px solid var(--secondary-violet);">
+                        <h3 class="text-sm text-secondary-violet mb-small">Step 2</h3>
+                        <h4>Determination Rules</h4>
+                        <p class="text-sm text-muted">Identify dependencies: <em>Ref_Product -> Name_Product</em>. This
+                            forms functional dependencies.</p>
+                    </div>
+                    <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+                        <h3 class="text-sm text-accent-cyan mb-small">Step 3</h3>
+                        <h4>Entities & Associations</h4>
+                        <p class="text-sm text-muted">Group properties into Entities. Link valid Entities with
+                            Associations and define Cardinalities.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <div class="card">
+                    <h3>Example: Library System</h3>
+                    <p>Business Rule: <em>"An author writes one or many books, and a book is written by one
+                            author."</em></p>
+
+                    <div class="flex-layout mt-content" style="align-items: center;">
+                        <div class="flex-item">
+                            <ul class="mb-0">
+                                <li><strong>AUTHOR</strong> (id, lastname, firstname)</li>
+                                <li><strong>BOOK</strong> (id, title, isbn)</li>
+                                <li>Association <strong>"Write"</strong> linking them.</li>
+                            </ul>
+                        </div>
+                        <div class="flex-item">
+                            <img src="images/mcd_diagram.png" alt="Library MCD Diagram" class="img-fluid">
+                        </div>
+                    </div>
+
+                    <div class="card bg-orange mt-content">
+                        <strong>Next Step:</strong> Once validated, translate this into a <a href="mld.html">Logical
+                            Data Model (MLD)</a>.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <div class="card" style="background: #f8fafc; border-left: 4px solid var(--text-muted); margin-top: 3rem;">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>The MCD is strictly business-oriented; it does not care about Foreign Keys or Tables yet.
+                    </li>
+                    <li>Cardinalities (0,1 / 1,n / 0,n / 1,1) dictate the future database structure.</li>
+                    <li>Correctly identifying entities vs. properties is critical for a normalized design.</li>
+                </ul>
+            </div>
+
+            <!-- Transition -->
+            <div class="mt-block" style="text-align: right;">
+                <p><em>Next Step: Convert this diagram into a valid schema. <a href="mld.html">Go to Logical Design
+                            (MLD) &rarr;</a></em></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts
+                    to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

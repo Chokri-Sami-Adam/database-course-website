@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History of Databases | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html" class="active">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html">MERISE</a></li>
+                            <li><a href="mcd.html">MCD</a></li>
+                            <li><a href="mld.html">MLD</a></li>
+                            <li><a href="sql.html">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="regulations.html">Regulations</a></li>
+                    <li><a href="exemple.html">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>The Evolution of Data Storage</h1>
+                <p>From simple paper files to complex cloud-based distributed systems. Understanding history is key to
+                    mastering modern data.</p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">Learning Objectives</h3>
+                    <ul class="mb-0">
+                        <li>Understand the transition from manual files to digital database systems.</li>
+                        <li>Distinguish between Hierarchical, Network, and Relational models.</li>
+                        <li>Recognize the impact of the Relational Model on modern standards.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <section class="card-grid">
+                <!-- 1. Pre-1960s -->
+                <div class="card" style="border-left: 4px solid var(--secondary-blue);">
+                    <h3>1. Manual & File-Based (Pre-1960s)</h3>
+                    <img src="images/history_files_vs_db.png" alt="File Systems Comparison"
+                        class="img-fluid mb-content">
+                    <p>Before computers, data was stored in physical cabinets. Early computing used <strong>Flat
+                            Files</strong>.</p>
+
+                    <div class="mt-content">
+                        <table style="width:100%; font-size: 0.9em; border-collapse: collapse;">
+                            <tr style="border-bottom: 2px solid var(--light-gray);">
+                                <th style="text-align:left; padding: 4px;">Feature</th>
+                                <th style="text-align:left; padding: 4px;">File System</th>
+                                <th style="text-align:left; padding: 4px; color:var(--primary-blue);">DBMS</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px; font-weight:bold;">Redundancy</td>
+                                <td style="padding: 4px;">High</td>
+                                <td style="padding: 4px;">Controlled</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px; font-weight:bold;">Consistency</td>
+                                <td style="padding: 4px;">Poor</td>
+                                <td style="padding: 4px;">High</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 4px; font-weight:bold;">Security</td>
+                                <td style="padding: 4px;">Low</td>
+                                <td style="padding: 4px;">Roburts</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Early Models -->
+                <div class="card" style="border-left: 4px solid var(--secondary-blue);">
+                    <h3>2. Early Models (1960s - 1970s)</h3>
+                    <p>Two main models emerged to solve file system limitations:</p>
+                    <div class="mt-content">
+                        <div class="mb-content">
+                            <h4 class="text-primary-blue text-sm mb-small">Hierarchical Model (IBM IMS)</h4>
+                            <p class="text-sm text-muted">Tree structure (Parent-Child). Fast but rigid. Deleting a
+                                parent deletes children.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-primary-blue text-sm mb-small">Network Model (CODASYL)</h4>
+                            <p class="text-sm text-muted">Graph structure (Multiple Parents). Flexible but complex to
+                                design and navigate.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Relational Revolution -->
+                <div class="card" style="border-left: 4px solid var(--secondary-blue);">
+                    <h3>3. Relational Revolution (1970s)</h3>
+                    <p><strong>Edgar F. Codd</strong> (IBM) proposed the Relational Model based on set theory.</p>
+                    <ul class="mb-content">
+                        <li><strong>Structure:</strong> Data in Tables (Relations).</li>
+                        <li><strong>Independence:</strong> Physical storage doesn't affect logical view.</li>
+                        <li><strong>Standard:</strong> SQL (1974) became the universal language.</li>
+                    </ul>
+                    <div class="card bg-green mt-auto">
+                        <strong>Codd's Vision:</strong> Data should be accessed by value, not by pointer navigation.
+                    </div>
+                </div>
+
+                <!-- 4. Modern Era -->
+                <div class="card" style="border-left: 4px solid var(--secondary-blue);">
+                    <h3>4. Modern Era (NoSQL & Cloud)</h3>
+                    <p>Web scale required new approaches (CAP Theorem).</p>
+                    <div class="mt-content">
+                        <h4 class="text-primary-blue text-sm mb-small">NoSQL Families:</h4>
+                        <ul class="text-sm text-muted mb-content">
+                            <li><strong>Document:</strong> MongoDB (JSON-like)</li>
+                            <li><strong>Key-Value:</strong> Redis (Caching)</li>
+                            <li><strong>Columnar:</strong> Cassandra (Big Data)</li>
+                            <li><strong>Graph:</strong> Neo4j (Social Networks)</li>
+                        </ul>
+                        <p class="text-sm"><strong>NewSQL:</strong> Spanner, CockroachDB (Scale + ACID).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <div class="card mt-5" style="background: #f8fafc; border-left: 4px solid var(--text-muted);">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>The Relational Model (1970) remains the industry standard.</li>
+                    <li>NoSQL emerged to handle massive scale and unstructured data (Big Data).</li>
+                    <li>Modern systems are often "Polyglot," using both SQL and NoSQL.</li>
+                </ul>
+            </div>
+
+            <!-- Transition -->
+            <div class="mt-5 mb-5" style="text-align: right;">
+                <p><em>Next Step: How do we design these systems? <a href="merise.html" class="btn btn-primary"
+                            style="display:inline-block; margin-left:1rem;">Discover MERISE &rarr;</a></em></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLD - Logical Data Model | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html">MERISE</a></li>
+                            <li><a href="mcd.html">MCD</a></li>
+                            <li><a href="mld.html" class="active">MLD</a></li>
+                            <li><a href="sql.html">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="regulations.html">Regulations</a></li>
+                    <li><a href="exemple.html">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>Logical Data Model (MLD)</h1>
+                <p>The blueprint of your database. Converting conceptual rules into relational tables, keys, and
+                    constraints.</p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">Learning Objectives</h3>
+                    <ul class="mb-0">
+                        <li>Convert an abstract MCD into a concrete Relational Schema.</li>
+                        <li>Understand the role of <strong>Primary Keys (PK)</strong> in identifying rows.</li>
+                        <li>Understand the role of <strong>Foreign Keys (FK)</strong> in maintaining referential
+                            integrity.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <section class="mb-section">
+                <h2>Translation Rules (MCD &rarr; MLD)</h2>
+                <div class="card-grid mt-10">
+                    <div class="card">
+                        <h3>Entity &rarr; Table</h3>
+                        <p class="text-muted">Every entity becomes a table. Properties become columns.</p>
+                        <div class="card bg-gray-50 mt-auto">
+                            <strong>ID</strong> becomes <u>Primary Key</u>.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>1-to-Many (1,n)</h3>
+                        <p class="text-muted">The association disappears. The key moves to the "Many" side.</p>
+                        <div class="card bg-blue-light mt-auto">
+                            Becomes a <strong>Foreign Key</strong>.
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Many-to-Many (n,n)</h3>
+                        <p class="text-muted">The association becomes its own table explicitly.</p>
+                        <div class="card bg-violet-light mt-auto">
+                            Contains <strong>Two Foreign Keys</strong>.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Video -->
+            <section class="mb-section">
+                <div class="video-feature">
+                    <h3>Featured Lecture: MCD to MLD Transformation</h3>
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/1EATZdUZ-hG1QurSuimNn0VV_G8ALF1mG/preview"
+                            allow="autoplay"></iframe>
+                    </div>
+                    <div class="caption">
+                        <p class="mb-0">Master the transformation from conceptual to logical design.</p>
+                        <span class="badge-coming-soon">Normalization deep-dive coming soon</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>Normalization Levels</h2>
+                <div class="card-grid mt-10">
+                    <div class="card" style="border-left: 4px solid var(--accent-cyan);">
+                        <h4>1NF: Atomicity</h4>
+                        <p class="text-sm">Each cell must contain a single value (no lists). All entries in a column
+                            must be of the same type.</p>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--primary-blue);">
+                        <h4>2NF: No Partial Dependency</h4>
+                        <p class="text-sm">In composite keys, non-key attributes must depend on the <em>whole</em> key,
+                            not just part of it.</p>
+                    </div>
+                    <div class="card" style="border-left: 4px solid var(--secondary-violet);">
+                        <h4>3NF: No Transitive Dependency</h4>
+                        <p class="text-sm">Non-key attributes must depend <em>only</em> on the key, not on other non-key
+                            attributes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>Example: Library Relational Schema</h2>
+                <div class="card mt-10">
+                    <p class="mb-small">Final translation ready for <a href="sql.html">SQL Implementation</a>:</p>
+                    <div style="overflow-x: auto;">
+                        <table class="table-schema" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Table Name</th>
+                                    <th>Structure (Attributes)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>AUTHOR</strong></td>
+                                    <td>(<span class="pk"
+                                            style="text-decoration: underline; color: var(--primary-blue);">author_id</span>,
+                                        name)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BOOK</strong></td>
+                                    <td>(<span class="pk"
+                                            style="text-decoration: underline; color: var(--primary-blue);">book_id</span>,
+                                        title, <span class="fk"
+                                            style="color: var(--secondary-violet); font-style: italic;">#author_id</span>)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MEMBER</strong></td>
+                                    <td>(<span class="pk"
+                                            style="text-decoration: underline; color: var(--primary-blue);">member_id</span>,
+                                        name)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>LOAN</strong></td>
+                                    <td>(<span class="fk"
+                                            style="color: var(--secondary-violet); font-style: italic;">#member_id</span>,
+                                        <span class="fk"
+                                            style="color: var(--secondary-violet); font-style: italic;">#book_id</span>,
+                                        loan_date, return_date)
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-sm mt-content text-muted" style="text-align: right;">
+                        <span style="color: var(--primary-blue); font-weight: bold;">PK</span> : Primary Key | <span
+                            style="color: var(--secondary-violet); font-weight: bold;">#FK</span> : Foreign Key
+                    </p>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <div class="card" style="background: #f8fafc; border-left: 4px solid var(--text-muted); margin-top: 3rem;">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>The MLD is the blueprint for the database.</li>
+                    <li><strong>Primary Keys</strong> ensure uniqueness. <strong>Foreign Keys</strong> ensure
+                        relationships.</li>
+                    <li>A well-constructed MLD eliminates data duplication and prevents update anomalies.</li>
+                </ul>
+            </div>
+
+            <!-- Transition -->
+            <div class="mt-block" style="text-align: right;">
+                <p><em>Next Step: Build the database. <a href="sql.html">Start Coding with SQL &rarr;</a></em></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

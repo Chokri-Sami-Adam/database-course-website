@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERISE Methodology | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html" class="active">MERISE</a></li>
+                            <li><a href="mcd.html">MCD</a></li>
+                            <li><a href="mld.html">MLD</a></li>
+                            <li><a href="sql.html">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="regulations.html">Regulations</a></li>
+                    <li><a href="exemple.html">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>MERISE Methodology</h1>
+                <p>The standard French methodology for Information Systems design. Separating data from processes to
+                    allow stable evolution.</p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">Learning Objectives</h3>
+                    <ul class="mb-0">
+                        <li>Define the purpose of MERISE in System Design.</li>
+                        <li>Understand the separation between <strong>Data</strong> and <strong>Processes</strong>.</li>
+                        <li>Identify the three abstraction levels: Conceptual, Logical, Physical.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <section class="card-grid mb-section">
+                <!-- Concept -->
+                <div class="card">
+                    <h3>What is MERISE?</h3>
+                    <p>An analysis and design method widely used in France. Its primary innovation is separating
+                        <strong>Data</strong> (Static) from <strong>Processes</strong> (Dynamic).
+                    </p>
+                    <div class="mt-content">
+                        <img src="images/merise_concept.png" alt="MERISE Concept" class="img-fluid mb-small">
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Video Section (Premium Feature) -->
+            <section class="mb-section">
+                <div class="video-feature">
+                    <h3>Featured Lecture: Introduction to MERISE</h3>
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/1QAe37tMjj7ITWBj1DEf_c5IgSm73ieg7/preview"
+                            allow="autoplay"></iframe>
+                    </div>
+                    <div class="caption">
+                        <p class="mb-0">A comprehensive visual introduction covering origins and core concepts.</p>
+                        <span class="badge-coming-soon">More modules coming soon</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Merise Content -->
+            <section class="mb-section">
+                <h2>Why Choose MERISE?</h2>
+                <div class="card-grid mt-10">
+                    <div class="card bg-green-light">
+                        <h3 class="text-primary-green">Advantages</h3>
+                        <ul class="mb-0">
+                            <li><strong>Stability:</strong> Data stability ensures long-term application viability.</li>
+                            <li><strong>Standardization:</strong> Common language for all stakeholders (Devs, Managers).
+                            </li>
+                            <li><strong>Rigor:</strong> Step-by-step process reduces errors in final code.</li>
+                        </ul>
+                    </div>
+                    <div class="card bg-red-light">
+                        <h3 class="text-primary-red">Challenges</h3>
+                        <ul class="mb-0">
+                            <li><strong>Rigidity:</strong> Less flexible than Agile methods for rapid changes.</li>
+                            <li><strong>Complexity:</strong> The initial modeling phase can be time-consuming.</li>
+                            <li><strong>Heavy Documentation:</strong> Requires maintaining multiple models (MCD, MLD,
+                                MPD).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <!-- MERISE Matrix -->
+                <h2>The Abstraction Cycle (Data vs Process)</h2>
+                <div class="card mt-10">
+                    <p>MERISE analyzes a system through 3 levels of abstraction, separating <strong>Data</strong> (What
+                        we store) from <strong>Processes</strong> (What we do).</p>
+
+                    <div class="mt-content" style="overflow-x: auto;">
+                        <table style="width:100%; border-collapse: collapse; min-width: 500px;">
+                            <thead>
+                                <tr style="background: var(--bg-gray); border-bottom: 2px solid var(--primary-blue);">
+                                    <th style="padding: 1rem; text-align: left;">Level</th>
+                                    <th style="padding: 1rem; text-align: left; color: var(--primary-blue);">Data View
+                                    </th>
+                                    <th style="padding: 1rem; text-align: left; color: var(--secondary-violet);">Process
+                                        View</th>
+                                    <th style="padding: 1rem; text-align: left;">Question</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--light-gray);">
+                                    <td style="padding: 1rem; font-weight: bold;">1. Conceptual</td>
+                                    <td style="padding: 1rem;"><strong>MCD</strong> (Conceptual Data Model)</td>
+                                    <td style="padding: 1rem;"><strong>MCT</strong> (Conceptual Process Model)</td>
+                                    <td style="padding: 1rem;"><em>WHAT?</em></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--light-gray);">
+                                    <td style="padding: 1rem; font-weight: bold;">2. Logical / Org</td>
+                                    <td style="padding: 1rem;"><strong>MLD</strong> (Logical Data Model)</td>
+                                    <td style="padding: 1rem;"><strong>MOT</strong> (Organizational Process Model)</td>
+                                    <td style="padding: 1rem;"><em>WHO, WHERE, WHEN?</em></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 1rem; font-weight: bold;">3. Physical</td>
+                                    <td style="padding: 1rem;"><strong>MPD</strong> (Physical Data Model)</td>
+                                    <td style="padding: 1rem;"><strong>OPT</strong> (Operational Process Model)</td>
+                                    <td style="padding: 1rem;"><em>HOW?</em></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-grid mt-5">
+                    <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+                        <h3>1. Conceptual (MCD)</h3>
+                        <p><strong>Focus:</strong> Management Rules.</p>
+                        <p class="text-sm text-muted">Example: "A Customer can place multiple Orders."</p>
+                        <a href="mcd.html" class="btn btn-primary mt-auto">Explore MCD</a>
+                    </div>
+
+                    <div class="card" style="border-top: 4px solid var(--primary-blue);">
+                        <h3>2. Logical (MLD)</h3>
+                        <p><strong>Focus:</strong> Database Structure.</p>
+                        <p class="text-sm text-muted">Example: Primary Keys, Foreign Keys, Normalization.</p>
+                        <a href="mld.html" class="btn btn-primary mt-auto">Explore MLD</a>
+                    </div>
+
+                    <div class="card" style="border-top: 4px solid var(--secondary-violet);">
+                        <h3>3. Physical (MPD)</h3>
+                        <p><strong>Focus:</strong> Technical Code.</p>
+                        <p class="text-sm text-muted">Example: `CREATE TABLE users...` (SQL).</p>
+                        <a href="sql.html" class="btn btn-primary mt-auto">Learn SQL</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <div class="card mt-5" style="background: #f8fafc; border-left: 4px solid var(--text-muted);">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>MERISE separates "Data" from "Process" to create stable systems.</li>
+                    <li>The design process moves from abstract (conceptual) to concrete (physical).</li>
+                    <li>Proper design helps prevent redundancy and update anomalies.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

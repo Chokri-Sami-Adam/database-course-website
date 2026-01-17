@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL | Database Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">DB Course</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">History</a></li>
+                    <li class="dropdown">
+                        <a href="javascript:void(0)">Chapters ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="merise.html">MERISE</a></li>
+                            <li><a href="mcd.html">MCD</a></li>
+                            <li><a href="mld.html">MLD</a></li>
+                            <li><a href="sql.html" class="active">SQL</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="regulations.html">Regulations</a></li>
+                    <li><a href="exemple.html">Example</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>SQL Implementation</h1>
+                <p>The standard language for relational databases. From defining structure to querying complex insights.
+                </p>
+
+                <!-- Learning Objectives -->
+                <div class="card bg-blue-light mb-0 mt-5"
+                    style="text-align: left; max-width: 800px; margin: 2rem auto 0;">
+                    <h3 class="text-primary-blue mt-0 mb-small">Learning Objectives</h3>
+                    <ul class="mb-0">
+                        <li>Distinguish between <strong>DDL</strong> (Data Definition) and <strong>DML</strong> (Data
+                            Manipulation).</li>
+                        <li>Master the syntax for creating tables with integrity constraints.</li>
+                        <li>Construct complex queries using <strong>JOIN</strong> to link multiple tables.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container section-overlap">
+            <section class="mb-section ">
+                <h2>Introduction to Structured Query Language</h2>
+                <div class="flex-layout mt-10" style="align-items:center;">
+                    <div class="flex-item">
+                        <p class="text-lg"><strong>SQL</strong> is declarative: you describe <em>what</em> result you
+                            want, not <em>how</em> to compute it.</p>
+                        <p class="text-muted">It acts as the bridge between your application logic and the data stored
+                            in the RDBMS.</p>
+                    </div>
+                </div>
+
+                <!-- Premium Video Feature -->
+                <div class="video-feature mt-10">
+                    <h3>Featured Tutorial: SQL Basics in 7 Minutes</h3>
+                    <div class="video-wrapper">
+                        <iframe src="https://drive.google.com/file/d/1og9DlhyCoNlnDHe2qVtpNkS9TiM9gYsL/preview"
+                            allow="autoplay"></iframe>
+                    </div>
+                    <div class="caption">
+                        <p class="mb-0">A rapid-fire introduction to SELECT, INSERT, JOIN, and GROUP BY.</p>
+                        <span class="badge-coming-soon">Next: Advanced Queries</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Command Categories Cheat Sheet -->
+            <section class="mb-section">
+                <h2>SQL Command Categories</h2>
+                <div class="card-grid mt-10">
+                    <div class="card" style="border-top: 4px solid var(--primary-blue);">
+                        <h3 class="text-primary-blue">DDL</h3>
+                        <p class="text-sm text-muted mb-small">Data Definition Language</p>
+                        <ul class="mb-0 text-sm">
+                            <li><strong>CREATE</strong>: New tables</li>
+                            <li><strong>ALTER</strong>: Modify structure</li>
+                            <li><strong>DROP</strong>: Delete tables</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-top: 4px solid var(--accent-cyan);">
+                        <h3 class="text-accent-cyan">DML</h3>
+                        <p class="text-sm text-muted mb-small">Data Manipulation Language</p>
+                        <ul class="mb-0 text-sm">
+                            <li><strong>INSERT</strong>: Add rows</li>
+                            <li><strong>UPDATE</strong>: Modify rows</li>
+                            <li><strong>DELETE</strong>: Remove rows</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="border-top: 4px solid var(--secondary-violet);">
+                        <h3 class="text-secondary-violet">DQL</h3>
+                        <p class="text-sm text-muted mb-small">Data Query Language</p>
+                        <ul class="mb-0 text-sm">
+                            <li><strong>SELECT</strong>: Retrieve data</li>
+                            <li><strong>JOIN</strong>: Combine tables</li>
+                            <li><strong>WHERE</strong>: Filter results</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>Part 1: Defining Structure (DDL)</h2>
+                <div class="code-block mt-10">
+                    <pre><code class="language-sql">
+-- Create the Author table
+CREATE TABLE Author (
+    author_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+-- Create Book with Foreign Key
+CREATE TABLE Book (
+    book_id INT PRIMARY KEY,
+    title VARCHAR(200),
+    author_id INT,
+    FOREIGN KEY (author_id) REFERENCES Author(author_id)
+);
+                    </code></pre>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>Part 2: Manipulating Data (DML)</h2>
+                <div class="card-grid mt-10">
+                    <div class="card bg-gray-50">
+                        <h4>Insert</h4>
+                        <pre
+                            class="technical-text bg-white p-2 border-radius-sm">INSERT INTO Author VALUES (1, 'Hugo');</pre>
+                    </div>
+                    <div class="card bg-gray-50">
+                        <h4>Update</h4>
+                        <pre
+                            class="technical-text bg-white p-2 border-radius-sm">UPDATE Book SET title = 'New' WHERE id=1;</pre>
+                    </div>
+                    <div class="card bg-gray-50">
+                        <h4>Delete</h4>
+                        <pre class="technical-text bg-white p-2 border-radius-sm">DELETE FROM Book WHERE id=1;</pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-section">
+                <h2>Part 3: The Power of JOIN (DQL)</h2>
+                <p>Relational databases shine when "re-assembling" data split across tables using <code>JOIN</code>.</p>
+                <div class="code-block mt-small">
+                    <!-- Added a comment for clarity -->
+                    <div class="mb-small text-muted text-sm">// Retrieve Book Title AND Author Name together</div>
+                    <pre><code class="language-sql">
+SELECT Book.title, Author.name 
+FROM Book
+INNER JOIN Author ON Book.author_id = Author.author_id;
+                    </code></pre>
+                </div>
+                <div class="card bg-green-light mt-10">
+                    <strong class="text-primary-green">Pro Tip:</strong> <code>INNER JOIN</code> only returns rows where
+                    there is a match in <em>both</em> tables. Use <code>LEFT JOIN</code> to keep all books even if they
+                    have no author.
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <div class="card" style="background: #f8fafc; border-left: 4px solid var(--text-muted); margin-top: 3rem;">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li><strong>DDL</strong> creates the skeleton; <strong>DML</strong> adds the flesh.</li>
+                    <li>Always define <strong>Primary Keys</strong> to identify data and <strong>Foreign Keys</strong>
+                        to link it.</li>
+                    <li><strong>SQL</strong> is the universal language of data analysis.</li>
+                </ul>
+            </div>
+
+            <!-- Transition -->
+            <div class="mt-block" style="text-align: right;">
+                <p><em>Next Step: Visualize your data. <a href="dashboard.html">Create a Dashboard &rarr;</a></em></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>DB Course</h4>
+                <p>A comprehensive academic resource for mastering database fundamentals, from historical concepts to
+                    modern implementation.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="merise.html">Chapters</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="regulations.html">Regulations</a>
+            </div>
+            <div class="footer-column">
+                <h4>Contact & Info</h4>
+                <p>Author: CHOKRI SAMI ADAM</p>
+                <p>Institution: FSTS - Settat</p>
+                <p>Program: SITD 2025-2026</p>
+                <p>Email: samiadam.ch@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Master Database Fundamentals. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
